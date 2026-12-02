@@ -97,14 +97,12 @@ class PluginUninstallPreference extends CommonDBTM
             }
 
             foreach ($templates as $ID => $name) {
-                if (!isset($prefs[$ID])) {
-                    // Default preference: keep the previous location (see handleLocationPref())
-                    $prefs[$ID] = [
-                        'id'               => self::addDefaultPreference($userID, $ID, $entity),
-                        'locations_action' => 'old',
-                        'locations_id'     => 0,
-                    ];
-                }
+                // Default preference: keep the previous location (see handleLocationPref())
+                $prefs[$ID] ??= [
+                    'id'               => self::addDefaultPreference($userID, $ID, $entity),
+                    'locations_action' => 'old',
+                    'locations_id'     => 0,
+                ];
 
                 $pref    = $prefs[$ID];
                 $pref_ID = $pref['id'];
