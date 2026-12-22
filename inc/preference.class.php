@@ -120,8 +120,8 @@ class PluginUninstallPreference extends CommonDBTM
                     'value'     => ($value == '' ? 0 : $value),
                     'comments'  => 1,
                     'entity'    => $entity,
-                    'toadd'     => [-1 => __s('Keep previous location', 'uninstall'),
-                        0  => __s('Empty location', 'uninstall'),
+                    'toadd'     => [-1 => __('Keep previous location', 'uninstall'),
+                        0  => __('Empty location', 'uninstall'),
                     ],
                 ]);
 
