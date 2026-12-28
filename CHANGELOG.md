@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 - Fix the double-escaped "Keep previous location" label in the location dropdown
 
+### Added
+
+- Add options to the uninstall models to delete the processes and the database instances of the item
+
 ## [2.11.1] - 2026-12-08
 
 ### Fixed
