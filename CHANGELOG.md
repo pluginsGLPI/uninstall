@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/)
 and this project adheres to [Semantic Versioning](http://semver.org/).
 
+## [Unreleased]
+
+### Added
+
+- Add options to the uninstall models to delete the processes and the database instances of the item
+
 ## [2.10.7] - 2026-12-01
 
 ### Changed
