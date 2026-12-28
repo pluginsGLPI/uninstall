@@ -458,6 +458,22 @@ class PluginUninstallModel extends CommonDBTM
             -1,
         );
         echo "</td></tr>";
+
+        echo "<tr class='tab_bg_1 center'>";
+        echo "<td>" . __s('Delete processes', 'uninstall') . "</td>";
+        echo "<td>";
+        Dropdown::showYesNo(
+            "raz_processes",
+            ($this->fields["raz_processes"] ?? 1),
+        );
+        echo "</td>";
+        echo "<td>" . __s('Delete database instances', 'uninstall') . "</td>";
+        echo "<td>";
+        Dropdown::showYesNo(
+            "raz_databaseinstances",
+            ($this->fields["raz_databaseinstances"] ?? 0),
+        );
+        echo "</td></tr>";
     }
 
     public function showPartFormRemplacement()
@@ -900,6 +916,22 @@ class PluginUninstallModel extends CommonDBTM
         ];
 
         $tab[] = [
+            'id'                 => '34',
+            'table'              => $this->getTable(),
+            'field'              => 'raz_processes',
+            'name'               => __s('Delete processes', 'uninstall'),
+            'datatype'           => 'bool',
+        ];
+
+        $tab[] = [
+            'id'                 => '35',
+            'table'              => $this->getTable(),
+            'field'              => 'raz_databaseinstances',
+            'name'               => __s('Delete database instances', 'uninstall'),
+            'datatype'           => 'bool',
+        ];
+
+        $tab[] = [
             'id'                 => '80',
             'table'              => 'glpi_entities',
             'field'              => 'completename',
@@ -1173,6 +1205,15 @@ class PluginUninstallModel extends CommonDBTM
                 $migration->addField($table, 'raz_glpiinventory', "integer");
             }
 
+            // Disabled on existing models, to keep their behavior unchanged
+            if (!$DB->fieldExists($table, 'raz_processes')) {
+                $migration->addField($table, 'raz_processes', "bool");
+            }
+
+            if (!$DB->fieldExists($table, 'raz_databaseinstances')) {
+                $migration->addField($table, 'raz_databaseinstances', "bool");
+            }
+
             $migration->migrationOneTable($table);
 
             $self = new self();
@@ -1199,6 +1240,8 @@ class PluginUninstallModel extends CommonDBTM
                     `raz_soft_history` int NOT NULL DEFAULT '1',
                     `raz_budget` int NOT NULL DEFAULT '1',
                     `raz_antivirus` int NOT NULL DEFAULT '1',
+                    `raz_processes` tinyint NOT NULL DEFAULT '1',
+                    `raz_databaseinstances` tinyint NOT NULL DEFAULT '0',
                     `raz_user` int NOT NULL DEFAULT '1',
                     `raz_ocs_registrykeys` int NOT NULL DEFAULT '1',
                     `comment` text NOT NULL,
