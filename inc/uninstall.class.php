@@ -279,6 +279,14 @@ class PluginUninstallUninstall extends CommonDBTM
             $domain_item->cleanDBonItemDelete($type, $id);
         }
 
+        if ($model->fields["raz_processes"] == 1) {
+            self::purgeProcesses($type, $id);
+        }
+
+        if ($model->fields["raz_databaseinstances"] == 1) {
+            self::purgeDatabaseInstances($type, $id);
+        }
+
         //Delete machine from glpi_ocs_link
         if ($type == 'Computer') {
             //Delete computer's volumes
@@ -718,6 +726,32 @@ class PluginUninstallUninstall extends CommonDBTM
         $antivirus            = new ItemAntivirus();
         $antivirus->dohistory = false;
         $antivirus->deleteByCriteria(['items_id' => $computers_id, 'itemtype' => Computer::class], true);
+    }
+
+    /**
+     * Remove the processes of an asset
+     *
+     * @param string $itemtype the asset type
+     * @param int    $items_id the asset's ID in GLPI
+     */
+    public static function purgeProcesses(string $itemtype, int $items_id): void
+    {
+        $process            = new Item_Process();
+        $process->dohistory = false;
+        $process->deleteByCriteria(['itemtype' => $itemtype, 'items_id' => $items_id], true);
+    }
+
+    /**
+     * Purge the database instances hosted by an asset, and their databases
+     *
+     * @param string $itemtype the asset type
+     * @param int    $items_id the asset's ID in GLPI
+     */
+    public static function purgeDatabaseInstances(string $itemtype, int $items_id): void
+    {
+        $instance            = new DatabaseInstance();
+        $instance->dohistory = false;
+        $instance->deleteByCriteria(['itemtype' => $itemtype, 'items_id' => $items_id], true);
     }
 
     /**
